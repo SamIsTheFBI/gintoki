@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>randomYT</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="randomYT logo" class="brand-icon" />
+          <div class="brand-text">
+            <h1>randomYT</h1>
+            <span class="subtitle">Random channel, random video</span>
+          </div>
+        </div>
+        <span id="channel-count" class="count-pill">0 channels</span>
+      </header>
+
+      <section class="hero">
+        <div class="play-actions">
+          <button id="play-video-btn" class="btn-primary" type="button" disabled>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </span>
+            <span id="play-video-label">Random Video</span>
+          </button>
+
+          <button id="play-short-btn" class="btn-shorts" type="button" disabled>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
+              </svg>
+            </span>
+            <span id="play-short-label">Random Short</span>
+          </button>
+        </div>
+
+        <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+        <div id="last-played" class="last-played hidden">
+          <div class="last-played-header">
+            <span class="last-played-kicker">Last played</span>
+            <span id="last-played-badge" class="type-badge">Video</span>
+          </div>
+          <div id="last-played-title" class="last-played-title"></div>
+          <div id="last-played-channel" class="last-played-channel"></div>
+        </div>
+      </section>
+
+      <section class="add-section">
+        <form id="add-form" class="add-form" novalidate>
+          <input
+            id="channel-input"
+            class="text-input"
+            type="text"
+            placeholder="https://www.youtube.com/@handle or @handle"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="YouTube channel URL"
+          />
+          <button id="add-btn" class="btn-secondary" type="submit">Add</button>
+        </form>
+        <p class="helper-text">
+          Accepts <code>@handle</code>, <code>/channel/UC…</code>, <code>/c/…</code>, or multiple URLs pasted at once.
+        </p>
+        <button id="add-current-tab-btn" class="btn-ghost hidden" type="button">
+          + Add channel from current tab
+        </button>
+      </section>
+
+      <section class="list-section">
+        <div class="list-header">
+          <h2>Saved Channels</h2>
+          <button id="clear-all-btn" class="btn-link hidden" type="button">Clear all</button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p class="empty-title">No channels saved yet</p>
+          <p class="empty-desc">
+            Add YouTube channel URLs above to store them in browser storage, then pick
+            <strong>Random Video</strong> or <strong>Random Short</strong>.
+          </p>
+        </div>
+
+        <ul id="channel-list" class="channel-list" aria-label="Saved YouTube channels"></ul>
+      </section>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
